@@ -1,5 +1,13 @@
 # GonkTech Website
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/gonktech-lockup-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="public/gonktech-lockup-light.svg" />
+    <img alt="GonkTech" src="public/gonktech-lockup-dark.svg" width="220" />
+  </picture>
+</p>
+
 Marketing site for **GonkTech LLC** — technology consulting for cloud, AI,
 software, and infrastructure architecture.
 

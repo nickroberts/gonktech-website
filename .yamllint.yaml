@@ -1,0 +1,17 @@
+extends: default
+
+rules:
+  line-length:
+    max: 120
+    level: warning
+  document-start: disable
+  truthy:
+    check-keys: false # allow `on:` etc. in CI yaml
+  comments:
+    min-spaces-from-content: 1
+
+ignore: |
+  node_modules/
+  dist/
+  .astro/
+  pnpm-lock.yaml

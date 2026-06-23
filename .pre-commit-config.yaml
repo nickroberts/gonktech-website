@@ -1,0 +1,39 @@
+# Run with `prek` (fast Rust drop-in for pre-commit). Install hooks: `just hooks`.
+# All hooks use language: system so they reuse the project's pinned tools
+# (via pnpm) and globally-installed yamllint — no per-hook env to build.
+repos:
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier (format)
+        entry: pnpm exec prettier --write --ignore-unknown
+        language: system
+        files: \.(astro|svelte|ts|tsx|js|mjs|cjs|css|json|jsonc|md|ya?ml)$
+        exclude: ^(pnpm-lock\.yaml|public/|dist/|\.astro/)
+
+      - id: eslint
+        name: eslint
+        entry: pnpm exec eslint --fix
+        language: system
+        files: \.(astro|svelte|ts|tsx|js|mjs|cjs)$
+        exclude: ^(public/|dist/|\.astro/)
+
+      - id: astro-check
+        name: astro check (types)
+        entry: pnpm exec astro check
+        language: system
+        pass_filenames: false
+        files: \.(astro|svelte|ts)$
+
+      - id: markdownlint
+        name: markdownlint-cli2
+        entry: pnpm exec markdownlint-cli2 --fix
+        language: system
+        files: \.md$
+
+      - id: yamllint
+        name: yamllint
+        entry: yamllint --strict
+        language: system
+        files: \.ya?ml$
+        exclude: ^pnpm-lock\.yaml$

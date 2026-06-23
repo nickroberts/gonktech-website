@@ -1,0 +1,72 @@
+---
+// Self-hosted IBM Plex webfonts (privacy + performance — no Google CDN).
+// Only the weights we actually use are imported, to keep the payload small.
+// NOTE: these fonts are for real text (headings/body/display) — the logo is an
+// outlined SVG and needs no font to render.
+// Latin subset only — this is an English-language site; skipping the cyrillic/
+// greek/vietnamese subsets keeps the build lean.
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'GonkTech',
+  description = 'GonkTech LLC — technology consulting for cloud, AI, software, and infrastructure architecture.',
+} = Astro.props;
+
+// Absolute URL for social images. Falls back gracefully if `site` is unset.
+const ogImage = new URL('/og-image.png', Astro.site ?? 'https://gonktech.com').href;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://gonktech.com').href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1A1410" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!--
+      Apply the saved theme before first paint to avoid a flash. Dark is the
+      default; only an explicit "light" preference adds the class.
+    -->
+    <script is:inline>
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.add('light');
+      }
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

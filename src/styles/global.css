@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+/*
+  GonkTech brand system — source of truth: ~/Workspace/gonktech/assets/README.txt
+  Brand colors are exposed as CSS variables (easy to manage / theme) and mapped
+  into Tailwind's theme so utilities like `text-primary` are available.
+
+  Theme: dark is the default (no class). Adding `.light` to <html> flips the
+  semantic --bg / --text tokens. The brand palette itself never changes.
+*/
+:root {
+  --color-base: #1a1410; /* dark background */
+  --color-primary: #ff6b1a; /* primary orange */
+  --color-light: #ff8c32; /* lighter orange */
+  --color-rust: #c2540e;
+  --color-rust-deep: #a8430a;
+  --color-bronze: #d9a066;
+  --color-fg: #f4efe8; /* light text / cream */
+  --color-muted: #9a8c7a; /* muted text */
+
+  /* Semantic tokens — dark theme defaults. */
+  --bg: var(--color-base);
+  --text: var(--color-fg);
+}
+
+:root.light {
+  --bg: var(--color-fg);
+  --text: var(--color-base);
+}
+
+@theme inline {
+  --color-base: var(--color-base);
+  --color-primary: var(--color-primary);
+  --color-light: var(--color-light);
+  --color-rust: var(--color-rust);
+  --color-rust-deep: var(--color-rust-deep);
+  --color-bronze: var(--color-bronze);
+  --color-fg: var(--color-fg);
+  --color-muted: var(--color-muted);
+
+  /* IBM Plex — self-hosted via @fontsource (imported in the base layout). */
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Logo lockup swaps with the theme (light text on dark, dark text on light). */
+.logo--light {
+  display: none;
+}
+:root.light .logo--dark {
+  display: none;
+}
+:root.light .logo--light {
+  display: block;
+}

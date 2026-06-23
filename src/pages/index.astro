@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeToggle from '../components/ThemeToggle.svelte';
+---
+
+<BaseLayout>
+  <ThemeToggle client:load />
+
+  <main class="flex min-h-screen items-center justify-center px-6">
+    <!--
+      Outlined logo lockup — font-independent SVGs, crisp at any size.
+      Both variants are rendered; CSS shows the one matching the active theme.
+    -->
+    <img
+      src="/gonktech-lockup-dark.svg"
+      alt="GonkTech"
+      width="218"
+      height="170"
+      class="logo--dark h-auto w-64 sm:w-80"
+    />
+    <img
+      src="/gonktech-lockup-light.svg"
+      alt="GonkTech"
+      width="218"
+      height="170"
+      class="logo--light h-auto w-64 sm:w-80"
+    />
+  </main>
+</BaseLayout>

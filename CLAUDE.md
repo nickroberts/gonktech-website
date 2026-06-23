@@ -17,7 +17,8 @@ just ci           # fmt-check + lint + astro check (run before committing)
 just og           # regenerate public/og-image.png
 ```
 
-Package manager is **pnpm**. Node is pinned to 24 via `.node-version`.
+Package manager is **pnpm**. Node is pinned to `24.17.0` via `.node-version`.
+Deployment steps live in `docs/DEPLOY.md`.
 
 ## Architecture & conventions
 

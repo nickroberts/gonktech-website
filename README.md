@@ -83,32 +83,19 @@ for the full palette, type, and logo guidance.
 
 ## Deployment
 
-Deploys to **Cloudflare Pages** as a static build:
+Deploys to **Cloudflare Pages** as a static build — see
+[`docs/DEPLOY.md`](docs/DEPLOY.md) for the full runbook (connect, custom domain,
+www→apex redirect, troubleshooting).
 
 - **Build command:** `pnpm build` (`astro build`)
 - **Output directory:** `dist`
-- **Node:** pinned to 24 via `.node-version` (read by both mise locally and
-  Cloudflare's build image). Astro 7 requires Node ≥ 22.12.
+- **Node:** pinned to `24.17.0` via `.node-version` (read by both mise locally
+  and Cloudflare's build image). Astro 7 requires Node ≥ 22.12.
 
-The GitHub repo is connected to a Pages project in the Cloudflare dashboard;
-pushes to `main` auto-deploy.
-
-### Domains
-
-Canonical host is the apex `gonktech.com`; `www.gonktech.com` 301-redirects to
-it. Cloudflare Pages `_redirects` files are **path-only** (no hostname
-matching), so the www→apex redirect is a zone-level **Redirect Rule**, not a
-file in this repo:
-
-1. Add `gonktech.com` as the Pages project's custom domain. Ensure a **proxied**
-   (orange-cloud) DNS record exists for `www` so requests reach Cloudflare's edge.
-2. Dashboard → the `gonktech.com` zone → **Rules → Redirect Rules → Create**.
-   - **If incoming requests match:** `http.host eq "www.gonktech.com"`
-   - **Then:** Type _Dynamic_, expression
-     `concat("https://gonktech.com", http.request.uri.path)`, status **301**,
-     **Preserve query string** on.
-
-Path-level redirects (if ever needed) would live in `public/_redirects`.
+Pushes to `main` auto-deploy. Canonical host is the apex `gonktech.com`, with
+`www.gonktech.com` 301-redirecting to it via a zone-level Redirect Rule
+(Cloudflare Pages `_redirects` files are path-only, so they can't do host
+redirects).
 
 ### Out of scope (planned)
 
